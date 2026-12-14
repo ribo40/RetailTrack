@@ -1,32 +1,49 @@
+document.addEventListener("DOMContentLoaded", function () {
 
-// Shopping basket counter
-let cartCount = 0;
+  // Shopping basket counter
+  let cartCount = 0;
 
-// Select HTML elements
-const cartCountDisplay = document.getElementById("cart-count");
-const addToCartButtons = document.querySelectorAll(".add-to-cart");
+  const cartCountDisplay = document.getElementById("cart-count");
+  const addToCartButtons = document.querySelectorAll(".add-to-cart");
 
-// Add products to the basket
-addToCartButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    cartCount++;
-    cartCountDisplay.textContent = cartCount;
+  // Add products to basket
+  addToCartButtons.forEach(button => {
+    button.addEventListener("click", function () {
+
+      cartCount++;
+
+      if (cartCountDisplay) {
+        cartCountDisplay.textContent = cartCount;
+      }
+
+      console.log("Product added! Basket:", cartCount);
+
+    });
   });
-});
 
-// Product search functionality
-const searchInput = document.getElementById("search-input");
-const productCards = document.querySelectorAll(".product-card");
+  // Product search
+  const searchInput = document.getElementById("search-input");
+  const productCards = document.querySelectorAll(".product-card");
 
-searchInput.addEventListener("input", () => {
-  const searchTerm = searchInput.value.toLowerCase();
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
 
-  productCards.forEach(card => {
-    const productName = card.querySelector("h3")
-      .textContent.toLowerCase();
+      const searchTerm = searchInput.value.toLowerCase();
 
-    card.style.display = productName.includes(searchTerm)
-      ? ""
-      : "none";
-  });
+      productCards.forEach(card => {
+
+        const productName = card.querySelector("h3");
+
+        if (productName) {
+          card.style.display =
+            productName.textContent.toLowerCase().includes(searchTerm)
+              ? ""
+              : "none";
+        }
+
+      });
+
+    });
+  }
+
 });
